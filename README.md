@@ -1,6 +1,6 @@
 ![BoloPadhai](https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:1f6feb,100:8957e5&height=180&section=header&text=BoloPadhai&fontSize=42&fontColor=ffffff&animation=fadeIn)
 
-# 🗣️ BoloPadhai — बोलो, पढ़ो, सीखो
+# 🗣️ BoloPadhai — Speak, Study, Learn
 
 > **A voice-first Hindi learning companion: if you can speak, you can study — no typing, no English required.**
 
@@ -61,5 +61,4 @@ BoloPadhai was built in November 2026 as a voice-first Hindi learning app: you a
 **Built by [M S Abhishek](https://github.com/MSAbhishek22)** — voice, vernacular and Bharat-first interfaces are a recurring thread across the portfolio (see NoteVault Bharat and Inventa).
 👉 **[github.com/MSAbhishek22](https://github.com/MSAbhishek22)**
 
-> *"शिक्षा का अधिकार सबका है — भाषा उसकी दीवार नहीं होनी चाहिए।"*
-> *(Education belongs to everyone — language should never be its wall.)*
+> *"Education belongs to everyone — language should never be its wall."*
