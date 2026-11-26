@@ -1,0 +1,3 @@
+# BoloPadhai — Python 3.12 stdlib only. No third-party dependencies.
+# (Real-mode WebSocket streaming for STT/TTS would add `websockets`
+# later; the REST path in gnani_client.py needs nothing extra.)
