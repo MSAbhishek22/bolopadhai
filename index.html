@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoloPadhai — Bolke Padho | Gnani AI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" aria-label="BoloPadhai introduction">
+    <canvas id="waveCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <p class="hero-line">A voice-first Hindi learning companion: if you can speak, you can study — no typing, no English required.</p>
+    <p class="hero-sub">"Bolo" means speak. "Padhai" means study.</p>
+    <a class="scroll-cue" href="#askCard">Start asking ↓</a>
+  </section>
+
+  <section class="card landing" aria-label="Problem, solution and outcome">
+    <h2>The Problem</h2>
+    <ul>
+      <li>Most learning apps assume you can type your doubt — in English — before you can learn anything.</li>
+      <li>Hindi-medium students hit a language wall around content that was never a knowledge wall.</li>
+      <li>Speaking is the most natural interface humans have; education software uses it the least.</li>
+    </ul>
+    <h2>The Solution</h2>
+    <ul>
+      <li><strong>Ask by speaking</strong> — doubts go in as Hindi voice, not typed text.</li>
+      <li><strong>Learn by listening</strong> — answers come back as spoken Hindi, closing the loop for low-literacy and eyes-busy learners.</li>
+      <li><strong>Speech-API architecture</strong> — built around hosted speech-to-text / text-to-speech APIs.</li>
+    </ul>
+    <h2>The Outcome</h2>
+    <p>Voice is not a feature here — it's the whole interface. No keyboard-first design with a mic button bolted on. For a learner who can speak Hindi but struggles to type English, BoloPadhai removes the entrance exam that every other app silently sets.</p>
+    <p class="note">Honest status: local test suite 27/27 passing. Live speech-to-text / text-to-speech verification was not completed, and no live demo link is claimed.</p>
+  </section>
+
+  <header>
+    <h1>🎙️ BoloPadhai</h1>
+    <p class="tag">Bolke padho — Hinglish mein doubt poochho, awaaz mein jawab pao.</p>
+    <p id="status" class="status">Checking Gnani provider…</p>
+  </header>
+
+  <section class="card" id="askCard">
+    <div class="rec-row">
+      <button id="recBtn" class="mic" aria-label="Record your doubt">🎙️ Bolke Poochho</button>
+      <span id="recState" class="rec-state">Tap karo, apna doubt bolo — jaise dost se poochhte ho.</span>
+    </div>
+    <div class="ask-row">
+      <input id="q" type="text" maxlength="1000"
+        placeholder="Ya yahan likho — e.g. Thermodynamics ka second law samjhao">
+      <button id="askBtn">Poochho →</button>
+    </div>
+    <div class="samples">
+      <span>Try karo:</span>
+      <button data-q="Thermodynamics ka second law samjhao, example ke saath">Second Law kya hai?</button>
+      <button data-q="DBMS mein normalization kya hota hai?">Normalization?</button>
+      <button data-q="Deadlock kya hota hai operating system mein?">Deadlock?</button>
+      <button data-q="OOP ke 4 pillars samjhao">OOP pillars?</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Doubt Galaxy 🪐</h2>
+    <p class="galaxy-hint">Mere notes mein ye 6 topics hain — galaxy ghumao (drag karo), kisi topic pe tap karo to seedha poochh lo.</p>
+    <div class="galaxy" id="galaxy" role="list" aria-label="Topics in my notes">
+      <div class="galaxy-ring" id="galaxyRing">
+        <button class="topic" style="--i:0" data-q="Thermodynamics ka second law samjhao, example ke saath" role="listitem">🌡️ Second Law</button>
+        <button class="topic" style="--i:1" data-q="DBMS mein normalization kya hota hai?" role="listitem">🗄️ Normalization</button>
+        <button class="topic" style="--i:2" data-q="Deadlock kya hota hai operating system mein?" role="listitem">🔒 Deadlock</button>
+        <button class="topic" style="--i:3" data-q="OOP ke 4 pillars samjhao" role="listitem">🧱 OOP Pillars</button>
+        <button class="topic" style="--i:4" data-q="Binary search kaise kaam karta hai?" role="listitem">🔍 Binary Search</button>
+        <button class="topic" style="--i:5" data-q="Newton ke laws of motion samjhao" role="listitem">🍎 Newton's Laws</button>
+      </div>
+    </div>
+    <p class="galaxy-note">Galaxy sirf mere 6 notes topics dikhata hai — iske bahar ka doubt poochho to main saaf bol dunga ki notes mein nahi hai.</p>
+  </section>
+
+  <section id="answerCard" class="card hidden">
+    <p class="label">Tumne poochha <span id="mixBadge" class="badge"></span></p>
+    <p id="question" class="question"></p>
+    <p id="answer" class="answer"></p>
+    <p id="source" class="source"></p>
+    <div class="btn-row">
+      <button id="speakBtn">🔊 Jawab Suno</button>
+      <button id="stopBtn">⏹ Roko</button>
+    </div>
+    <p id="ttsNote" class="note"></p>
+  </section>
+
+  <section class="card">
+    <h2>History</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <footer>
+    <p>Built fresh for the Great Indian AI Internship Challenge (Gnani AI) — deadline 15 Nov 2026, 18:00 IST.
+    Voice pipeline: Prisma v3.0 STT → local notes bank (labelled on every answer) → Timbre v3.0 TTS.
+    <span id="modeLine">Checking mode…</span></p>
+    <p>Evon v3.3 ka koi public API endpoint nahi hai (console + docs + SDK pe confirm kiya) — isliye reasoning local notes bank se hai, aur har jawab pe saaf likha hota hai.</p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="hero3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

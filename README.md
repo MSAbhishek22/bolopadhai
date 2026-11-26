@@ -6,7 +6,7 @@
 
 ![Chapter](https://img.shields.io/badge/Chapter-2026%20·%20Voice--First%20Era-blueviolet?style=for-the-badge)
 ![Built](https://img.shields.io/badge/Built-Nov%202026-1f6feb?style=for-the-badge)
-![Status](https://img.shields.io/badge/GitHub%20repo-Code%20lives%20locally%20·%20push%20pending-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/GitHub%20repo-Code%20in%20this%20repo-green?style=for-the-badge)
 
 ---
 
@@ -16,7 +16,7 @@
 
 BoloPadhai was built in November 2026 as a voice-first Hindi learning app: you ask out loud, in your own language, and the lesson comes back as speech. It was built for Gnani AI's Great Indian AI Internship Challenge — which closed earlier than announced (10 Nov 2026), before this build's submission window arrived. The challenge ended; the idea didn't.
 
-> ⚠️ **Honest status:** this GitHub repository is currently **empty** — the working build lives locally with its maker and hasn't been pushed yet. Local test suite: **27/27 passing**. Live speech-to-text / text-to-speech verification was **not** completed, and no live demo link is claimed.
+> ⚠️ **Honest status:** the full build now lives in this repository, and the landing page is served from it at https://msabhishek22.github.io/bolopadhai/ — the app itself runs as a Python server (`server.py`), so the Pages site is the static front end only. Local test suite: **27/27 passing**. Live speech-to-text / text-to-speech verification was **not** completed, and no live demo link is claimed.
 
 ---
 
