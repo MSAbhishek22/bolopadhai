@@ -103,33 +103,14 @@ $("recBtn").onclick = async () => {
 };
 loadStatus(); loadHistory();
 
-// --- Doubt Galaxy: shallow CSS-3D arc of the 6 notes topics -------------
-// All 6 topics stay in one readable arc (max tilt ±50°); drag tilts the
-// arc a little (±30° clamp), tap a topic to ask it. No auto-spin, so
-// nothing is ever edge-on or hidden behind the ring.
+// --- Doubt Galaxy: the 6 notes topics as a readable pill grid -----------
+// (Was a CSS-3D ring; two real-browser checks showed the ring squashed
+// most topics into unreadable strips, so the topics now sit in a plain
+// flex grid — every topic readable at once, tap one to ask it.)
 (function galaxy() {
-  const ring = $("galaxyRing"), box = $("galaxy");
-  if (!ring || !box) return;
-  let ry = 0, dragging = false, lastX = 0, moved = 0;
-  function render() { ring.style.transform = `translateZ(-40px) rotateY(${ry}deg)`; }
-  // NOTE: no setPointerCapture here — capturing retargets the following
-  // click to the box, so a tap on a topic would never reach its button.
-  // Drag end is also watched on window, so a release outside the box
-  // still ends the drag cleanly.
-  box.addEventListener("pointerdown", e => { dragging = true; moved = 0; lastX = e.clientX; });
-  box.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
-    ry = Math.max(-30, Math.min(30, ry + dx * 0.35)); render();
-  });
-  function endDrag() { if (!dragging) return; dragging = false; setTimeout(() => { moved = 0; }, 50); }
-  box.addEventListener("pointerup", endDrag);
-  box.addEventListener("pointercancel", endDrag);
-  window.addEventListener("pointerup", endDrag);
-  window.addEventListener("pointercancel", endDrag);
+  const ring = $("galaxyRing");
+  if (!ring) return;
   ring.querySelectorAll(".topic").forEach(b => b.addEventListener("click", () => {
-    if (moved > 6) return; // it was a drag, not a tap
     $("q").value = b.dataset.q; $("q").focus(); ask(b.dataset.q);
   }));
-  render();
 })();

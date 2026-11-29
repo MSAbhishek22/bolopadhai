@@ -30,13 +30,11 @@ footer{color:#94a3b8;font-size:.85rem;line-height:1.6;margin-top:20px}
 /* Doubt Galaxy — CSS-3D ring of the 6 notes topics. Transform + opacity
    only; no WebGL, no heavy canvas. Drag to spin, tap a topic to ask it. */
 .galaxy-hint{color:#cbd5e1;font-size:.92rem;margin:4px 0 0}
-.galaxy{perspective:1200px;height:170px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
-.galaxy:active{cursor:grabbing}
-.galaxy-ring{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.topic{position:absolute;left:50%;top:50%;width:140px;margin:-21px 0 0 -70px;
-  padding:10px 8px;border-radius:12px;border:1px solid #f59e0b;background:#0f172a;
+.galaxy{height:auto;overflow:visible;cursor:default;user-select:none}
+.galaxy-ring{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:static;width:100%}
+.topic{position:static;width:auto;margin:0;
+  padding:10px 14px;border-radius:12px;border:1px solid #f59e0b;background:#0f172a;
   color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer;
-  transform:rotateY(calc((var(--i) - 2.5)*20deg)) translateZ(300px);
   transition:background .2s,border-color .2s}
 .topic:hover,.topic:focus-visible{background:#f59e0b;color:#111827;outline:none}
 .galaxy-note{font-size:.82rem;color:#94a3b8}
