@@ -24,7 +24,7 @@ async function loadHistory() {
     const r = await fetch("/api/history"); const j = await r.json();
     $("history").innerHTML = (j.history || []).slice().reverse().map(h =>
       `<li><b>${h.mix || ""}</b> — ${escapeHtml(h.question || "")}</li>`).join("") || "<li>Abhi koi history nahi.</li>";
-  } catch (e) { /* history is optional */ }
+  } catch (e) { $("history").innerHTML = "<li>Backend not reachable — history sirf local server (python3 server.py) ke saath dikhti hai.</li>"; }
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
@@ -63,7 +63,7 @@ async function ask(q) {
 }
 $("askBtn").onclick = () => { const q = $("q").value.trim(); if (q) ask(q); };
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") $("askBtn").click(); });
-document.querySelectorAll(".samples button").forEach(b => b.onclick = () => { $("q").value = b.dataset.q; ask(b.dataset.q); });
+document.querySelectorAll(".samples button").forEach(b => b.onclick = () => { $("q").value = b.dataset.q; $("q").focus(); ask(b.dataset.q); });
 $("speakBtn").onclick = speakBrowser;
 $("stopBtn").onclick = () => speechSynthesis.cancel();
 
@@ -103,39 +103,33 @@ $("recBtn").onclick = async () => {
 };
 loadStatus(); loadHistory();
 
-// --- Doubt Galaxy: CSS-3D ring of the 6 notes topics --------------------
-// Drag to spin (transform only), slow auto-spin, click a topic to ask it.
-// Respects prefers-reduced-motion: no auto-spin, drag still works.
+// --- Doubt Galaxy: shallow CSS-3D arc of the 6 notes topics -------------
+// All 6 topics stay in one readable arc (max tilt ±50°); drag tilts the
+// arc a little (±30° clamp), tap a topic to ask it. No auto-spin, so
+// nothing is ever edge-on or hidden behind the ring.
 (function galaxy() {
   const ring = $("galaxyRing"), box = $("galaxy");
   if (!ring || !box) return;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let ry = -18, dragging = false, lastX = 0, moved = 0, spinning = !reduceMotion;
-  let userTouched = false; // after first drag/tap, attract-mode spin stops for good
+  let ry = 0, dragging = false, lastX = 0, moved = 0;
   function render() { ring.style.transform = `translateZ(-40px) rotateY(${ry}deg)`; }
-  function tick() { if (spinning && !dragging) { ry += 0.12; render(); } requestAnimationFrame(tick); }
   // NOTE: no setPointerCapture here — capturing retargets the following
   // click to the box, so a tap on a topic would never reach its button.
   // Drag end is also watched on window, so a release outside the box
   // still ends the drag cleanly.
-  box.addEventListener("pointerdown", e => { dragging = true; moved = 0; lastX = e.clientX; userTouched = true; spinning = false; });
+  box.addEventListener("pointerdown", e => { dragging = true; moved = 0; lastX = e.clientX; });
   box.addEventListener("pointermove", e => {
     if (!dragging) return;
     const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
-    ry += dx * 0.35; render();
+    ry = Math.max(-30, Math.min(30, ry + dx * 0.35)); render();
   });
   function endDrag() { if (!dragging) return; dragging = false; setTimeout(() => { moved = 0; }, 50); }
   box.addEventListener("pointerup", endDrag);
   box.addEventListener("pointercancel", endDrag);
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
-  box.addEventListener("pointerenter", () => { spinning = false; });
-  box.addEventListener("pointerleave", () => { spinning = !reduceMotion && !userTouched; });
-  ring.addEventListener("focusin", () => { spinning = false; });
-  ring.addEventListener("focusout", () => { spinning = !reduceMotion && !userTouched; });
   ring.querySelectorAll(".topic").forEach(b => b.addEventListener("click", () => {
     if (moved > 6) return; // it was a drag, not a tap
-    $("q").value = b.dataset.q; ask(b.dataset.q);
+    $("q").value = b.dataset.q; $("q").focus(); ask(b.dataset.q);
   }));
-  render(); requestAnimationFrame(tick);
+  render();
 })();
