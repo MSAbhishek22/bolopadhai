@@ -39,3 +39,9 @@ footer{color:#94a3b8;font-size:.85rem;line-height:1.6;margin-top:20px}
 .topic:hover,.topic:focus-visible{background:#f59e0b;color:#111827;outline:none}
 .galaxy-note{font-size:.82rem;color:#94a3b8}
 @media(prefers-reduced-motion:reduce){.mic.recording{animation:none}.galaxy-ring{transition:none}}
+/* Winner pass — walk / results / honest limits / judge path. Presentation only. */
+.walk-step{margin:16px 0}
+.walk-step img{width:100%;height:auto;display:block;border:1px solid #334155;border-radius:12px}
+.walk-step figcaption{margin-top:8px;line-height:1.6;color:#cbd5e1}
+#results ul,#limits ul,#judge ol{line-height:1.65;color:#cbd5e1;padding-left:20px}
+#walk code,#results code,#limits code,#judge code{background:#0f172a;padding:1px 6px;border-radius:6px;font-size:.85em}

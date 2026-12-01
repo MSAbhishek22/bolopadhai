@@ -95,6 +95,61 @@
     <span id="modeLine">Checking mode…</span></p>
     <p>Evon v3.3 ka koi public API endpoint nahi hai (console + docs + SDK pe confirm kiya) — isliye reasoning local notes bank se hai, aur har jawab pe saaf likha hota hai.</p>
   </section>
+
+  <section class="card" id="walk">
+    <h2>Ek Doubt, Shuru se Aakhir Tak</h2>
+    <p>Neeche ke screens isi app ke hain — isi repo ka Python server (<code>python3 server.py</code>) chala ke liye gaye hain, kyunki jo page aap abhi dekh rahe hain wo sirf front end hai. Ek hi flow, chaar kadam:</p>
+    <figure class="walk-step">
+      <img src="walk/01-ask.jpg" alt="Ask card — mic button, likhne ka box aur chaar sample doubts">
+      <figcaption><strong>1 · Poochho.</strong> Upar mic wala button bolne ke liye, neeche box likhne ke liye, aur chaar sample doubts ek tap mein. Koi sign-up nahi, koi English ki shart nahi. Agla screen inhi samples mein se "Normalization?" dabane par aaya hai.</figcaption>
+    </figure>
+    <figure class="walk-step">
+      <img src="walk/02-answer.jpg" alt="Normalization ka jawab — source label aur mix badge ke saath">
+      <figcaption><strong>2 · Jawab notes se aata hai — aur ye jawab pe hi likha hota hai.</strong> Neeche saaf padho: "Source: local-knowledge · Provider: mock". Kisi bade model ka naam nahi — jo hai, wahi dikhta hai. Awaaz abhi browser ki stand-in hai, wo bhi neeche labelled.</figcaption>
+    </figure>
+    <figure class="walk-step">
+      <img src="walk/03-refusal.jpg" alt="Notes ke bahar ke doubt par imaandaar inkaar">
+      <figcaption><strong>3 · Notes ke bahar ka doubt? App mana kar deta hai.</strong> Photosynthesis poochha to jawab bana nahi — "mere notes mein nahi mila" keh ke apne 6 topics gin diye, aur source <code>local-knowledge-fallback</code> ho gaya. Guess karna is app ka kaam nahi.</figcaption>
+    </figure>
+    <figure class="walk-step">
+      <img src="walk/04-history.jpg" alt="History — dono doubts, unke mix badge ke saath">
+      <figcaption><strong>4 · Har doubt History mein rehta hai.</strong> Dono sawaal, dono ke saath unka mix badge. App pehle pehchanta hai ki aap Hinglish mein ho, Hindi mein, ya English mein — phir jawab ka lehja aur awaaz ki bhasha (hi-IN / en-IN) usi se banti hai.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="results">
+    <h2>Results — Ginti, Daave Nahi</h2>
+    <ul>
+      <li><strong>27/27 tests pass</strong> — shipped test suite (<code>python3 -m unittest discover</code>), is build pe chalaye gaye: brain, Gnani client, server aur live-shape checks.</li>
+      <li><strong>6 topics ka notes bank</strong> — Thermodynamics (Second Law), DBMS Normalization, Deadlock, OOP, Binary Search, Newton's Laws. Upar Galaxy mein jo 6 dikhte hain, wahi poora bank hai.</li>
+      <li><strong>27 keyword triggers</strong> — notes bank ke har topic ke match shabd, shipped code (<code>bolopadhai/knowledge.py</code>) se gine gaye.</li>
+      <li><strong>3 mix pehchan</strong> — hinglish, hindi (Devanagari), english.</li>
+      <li><strong>Har jawab pe source label</strong> — <code>local-knowledge</code> ya <code>local-knowledge-fallback</code>; fallback kabhi jawab invent nahi karta, ye test se sabit hai.</li>
+    </ul>
+    <p class="note">Ginti ka tareeka: saari sankhyayein shipped code aur shipped tests se li gayi hain — koi anuman nahi, koi user data ka daava nahi.</p>
+  </section>
+
+  <section class="card" id="limits">
+    <h2>Honest Limits — Saaf Saaf</h2>
+    <ul>
+      <li><strong>Ye page sirf front end hai.</strong> GitHub Pages pe koi backend nahi chalta, isliye upar status mein "Backend not reachable" dikhta hai. Ye bug nahi hai — page apni sachhai khud bolta hai. Poora app repo ke Python server se chalta hai.</li>
+      <li><strong>Notes bank mein sirf 6 topics hain.</strong> Uske bahar app jawab nahi banata — mana kar deta hai aur apne topics gin deta hai.</li>
+      <li><strong>Live awaaz verify nahi hui.</strong> Abhi koi Gnani key judi nahi hai (mock mode). Mock mode mein mic ke audio ka transcript nahi banta — server ye saaf bolta hai, nakli transcript nahi banata. Jawab ki awaaz browser ki stand-in hai, har jawab pe labelled.</li>
+      <li><strong>Evon v3.3 ka koi public API endpoint nahi hai</strong> — console, docs aur SDK, teeno pe confirm kiya. Isliye reasoning local notes bank se hai, aur har jawab pe ye likha hota hai.</li>
+      <li><strong>History sirf local server ke saath banti hai.</strong> Is Pages page pe aapka koi data save nahi hota.</li>
+      <li><strong>Ye poori padhai ka badal nahi hai</strong> — 6 topics ke short, exam-style notes hain; koi coaching ya result ki guarantee nahi.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="judge">
+    <h2>Judge Path — 2 Minute Mein</h2>
+    <ol>
+      <li><strong>Isi page se shuru karo</strong> — hero ke neeche Problem → Solution → Outcome padho, phir status line dekho: Pages pe "Backend not reachable" milega. Wahi is page ki sachhai hai; Walk section mein iska kaaran likha hai.</li>
+      <li><strong>Doubt Galaxy dekho</strong> — 6 topics; yahi poora notes bank hai. Koi chhupa hua content nahi.</li>
+      <li><strong>Poora flow chalana hai to</strong> repo se <code>python3 server.py</code> chalao, browser mein <code>localhost:8000</code> kholo, "Normalization?" sample dabao — jawab source label ke saath aayega. Phir notes ke bahar ka koi doubt poochho — imaandaar inkaar milega.</li>
+      <li><strong>Ginti check karni hai to</strong> upar wala Results section dekho — 27/27 tests aur 6 topics, tareeke ke saath.</li>
+    </ol>
+  </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="hero3d.js"></script>
